@@ -3,11 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import {
-  LANYARD_EVENT_NAME,
   LANYARD_STORAGE_KEY,
-  getLanyardPresets,
-  isValidHexColor,
-  isValidLanyardColor,
   resolveLanyardPalette,
 } from '@/lib/lanyard-theme';
 import { cn, isValidHttpUrl } from '@/lib/utils';
@@ -226,59 +222,19 @@ export function LanyardProfileCard({
   const shadowRef = React.useRef<HTMLDivElement>(null);
 
   const [hasInteracted, setHasInteracted] = React.useState(false);
-  const [selectedColor, setSelectedColor] = React.useState<string>(() =>
-    isValidLanyardColor(defaultColor) ? defaultColor! : 'obsidian',
-  );
 
   React.useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(LANYARD_STORAGE_KEY);
-      if (isValidLanyardColor(saved)) {
-        setSelectedColor(saved);
-      }
+      window.localStorage.removeItem(LANYARD_STORAGE_KEY);
     } catch {
       // Ignore storage access errors
     }
-
-    const onCustomChange = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail;
-      if (isValidLanyardColor(detail)) {
-        setSelectedColor(detail);
-      }
-    };
-
-    const onStorageChange = (e: StorageEvent) => {
-      if (e.key === LANYARD_STORAGE_KEY && isValidLanyardColor(e.newValue)) {
-        setSelectedColor(e.newValue);
-      }
-    };
-
-    window.addEventListener(LANYARD_EVENT_NAME, onCustomChange);
-    window.addEventListener('storage', onStorageChange);
-    return () => {
-      window.removeEventListener(LANYARD_EVENT_NAME, onCustomChange);
-      window.removeEventListener('storage', onStorageChange);
-    };
   }, []);
 
-  const handleSelectColor = React.useCallback((next: string) => {
-    if (!isValidLanyardColor(next)) return;
-    setSelectedColor(next);
-    try {
-      window.localStorage.setItem(LANYARD_STORAGE_KEY, next);
-    } catch {
-      // Ignore storage access errors
-    }
-    window.dispatchEvent(new CustomEvent(LANYARD_EVENT_NAME, { detail: next }));
-  }, []);
-
-  const presets = React.useMemo(() => getLanyardPresets(accentColor), [accentColor]);
   const palette = React.useMemo(
-    () => resolveLanyardPalette(selectedColor, accentColor),
-    [selectedColor, accentColor],
+    () => resolveLanyardPalette(defaultColor, accentColor),
+    [defaultColor, accentColor],
   );
-  const isCustomHex = isValidHexColor(selectedColor);
-  const customInputValue = isCustomHex ? selectedColor : palette.swatch;
   const strapGlyphColor =
     palette.id === 'obsidian' ? palette.brandGlyphColor : palette.strapText;
 
@@ -286,7 +242,7 @@ export function LanyardProfileCard({
   const roleLabel = React.useMemo(() => formatRole(headline), [headline]);
   const hasPhoto = isValidHttpUrl(photoUrl);
 
-  const retractedY = compact ? -540 : -640;
+  const retractedY = compact ? -520 : -620;
   const pivotLength = compact ? 165 : 195;
 
   React.useEffect(() => {
@@ -613,7 +569,7 @@ export function LanyardProfileCard({
   const holderSizeClass = compact
     ? 'h-[312px] w-[228px]'
     : 'h-[358px] w-[258px] sm:h-[378px] sm:w-[272px]';
-  const stageHeightClass = compact ? 'h-[510px]' : 'h-[615px] sm:h-[645px]';
+  const stageHeightClass = compact ? 'h-[480px]' : 'h-[580px] sm:h-[610px]';
 
   return (
     <div
@@ -849,77 +805,21 @@ export function LanyardProfileCard({
         ref={shadowRef}
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute bottom-16 left-1/2 h-5 -translate-x-1/2 rounded-full blur-[10px] transition-[background-color] duration-300 will-change-transform',
-          compact ? 'w-[180px]' : 'w-[220px]',
+          'pointer-events-none absolute left-1/2 h-5 -translate-x-1/2 rounded-full blur-[10px] transition-[background-color] duration-300 will-change-transform',
+          compact ? 'bottom-6 w-[180px]' : 'bottom-8 w-[220px]',
         )}
         style={{ opacity: 0, backgroundColor: palette.shadowColor }}
       />
 
-      {/* Interactive color picker dock & cue */}
-      <div className="pointer-events-auto absolute bottom-1.5 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1.5">
-        <div
-          role="group"
-          aria-label="Pilih warna kartu profil"
-          className="flex items-center gap-2 rounded-full border border-border bg-surface/90 px-2.5 py-1.5 shadow-sm backdrop-blur-sm"
-        >
-          {presets.map((preset) => {
-            const active = selectedColor === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => handleSelectColor(preset.id)}
-                title={preset.label}
-                aria-label={`Ubah warna kartu ke ${preset.label}`}
-                aria-pressed={active}
-                style={{ backgroundColor: preset.swatch }}
-                className={cn(
-                  'h-4 w-4 shrink-0 rounded-full border border-black/15 transition-transform duration-150 hover:scale-110 focus:outline-none dark:border-white/20 sm:h-[18px] sm:w-[18px]',
-                  active
-                    ? 'scale-110 ring-2 ring-text ring-offset-2 ring-offset-surface'
-                    : '',
-                )}
-              />
-            );
-          })}
-
-          <label
-            title="Pilih warna kustom"
-            aria-label="Pilih warna kustom kartu profil"
-            className={cn(
-              'relative flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/15 transition-transform duration-150 hover:scale-110 dark:border-white/20 sm:h-[18px] sm:w-[18px]',
-              isCustomHex
-                ? 'scale-110 ring-2 ring-text ring-offset-2 ring-offset-surface'
-                : '',
-            )}
-            style={
-              isCustomHex
-                ? { backgroundColor: selectedColor }
-                : {
-                    background:
-                      'conic-gradient(#ff4d00, #f59e0b, #10b981, #0ea5e9, #6366f1, #ec4899, #ff4d00)',
-                  }
-            }
-          >
-            <input
-              type="color"
-              value={customInputValue}
-              onChange={(e) => handleSelectColor(e.target.value.toUpperCase())}
-              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-              aria-label="Warna kustom"
-            />
-          </label>
-        </div>
-
-        <p
-          className={cn(
-            'pointer-events-none whitespace-nowrap text-[11px] font-medium tracking-wide text-muted transition-opacity duration-500',
-            hasInteracted ? 'opacity-35' : 'opacity-70',
-          )}
-        >
-          Arahkan kursor atau tarik kartu
-        </p>
-      </div>
+      {/* Subtle interaction cue */}
+      <p
+        className={cn(
+          'pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium tracking-wide text-muted transition-opacity duration-500',
+          hasInteracted ? 'opacity-30' : 'opacity-70',
+        )}
+      >
+        Arahkan kursor atau tarik kartu
+      </p>
     </div>
   );
 }

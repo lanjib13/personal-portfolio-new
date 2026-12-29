@@ -53,8 +53,8 @@ export function Footer({ brandName, headline, socialLinks }: FooterProps) {
             </Link>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-white/55">
               <T
-                id="Portofolio personal dinamis yang dikelola melalui CMS dengan Next.js, Express.js, Prisma, dan Supabase."
-                en="Dynamic personal portfolio powered by a custom CMS built with Next.js, Express.js, Prisma, and Supabase."
+                id="Portofolio personal yang menampilkan karya pilihan, pengalaman, prestasi, serta eksplorasi pengembangan perangkat lunak."
+                en="Personal portfolio showcasing selected works, experiences, achievements, and software engineering explorations."
               />
             </p>
           </div>
@@ -150,7 +150,10 @@ export function Footer({ brandName, headline, socialLinks }: FooterProps) {
             © {year} {brandName}. <T id="Hak cipta dilindungi." en="All rights reserved." />
           </p>
           <p>
-            <T id="Dibangun dengan presisi & CMS dinamis." en="Built with precision & dynamic CMS." />
+            <T
+              id="Dirancang dengan fokus pada kualitas & detail."
+              en="Crafted with focus on quality & detail."
+            />
           </p>
         </div>
       </div>

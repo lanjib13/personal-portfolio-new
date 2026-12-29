@@ -271,8 +271,7 @@ export default function AdminSettingsPage() {
                 </label>
               </div>
               <p className="mt-1.5 text-xs text-muted">
-                Warna default kartu ID gantung di halaman beranda dan /about. Pengunjung tetap
-                dapat menggantinya secara langsung lewat pemilih warna di bawah kartu.
+                Mengatur warna kartu ID gantung yang tampil di halaman beranda dan /about.
               </p>
             </div>
 
