@@ -1,10 +1,10 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { CertificateGrid } from '@/components/public/certificate-grid';
 import { CinematicHeroSlider } from '@/components/public/cinematic-hero-slider';
 import { ContactGrid } from '@/components/public/contact-grid';
 import { GalleryGrid } from '@/components/public/gallery-grid';
 import { HorizontalProjects } from '@/components/public/horizontal-projects';
+import { LanyardProfileCard } from '@/components/public/lanyard-profile-card';
 import { SkillsMarquee } from '@/components/public/skills-marquee';
 import { T } from '@/components/shared/language-provider';
 import {
@@ -26,7 +26,7 @@ import {
   getSkills,
   getSocialLinks,
 } from '@/lib/api';
-import { formatDateRange, isValidHttpUrl } from '@/lib/utils';
+import { formatDateRange } from '@/lib/utils';
 
 export default async function HomePage() {
   const [
@@ -111,28 +111,15 @@ export default async function HomePage() {
             </ScrollReveal>
           </ParallaxLayer>
 
-          <ParallaxLayer speed={-0.22} maxOffset={95} className="lg:col-span-6">
-            <ScrollReveal delay={100}>
-              <div className="group relative aspect-[4/3.6] w-full bg-transparent">
-                {isValidHttpUrl(profile?.photoUrl) ? (
-                  <Image
-                    src={profile!.photoUrl!}
-                    alt={displayName}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-contain object-center grayscale transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.01] group-hover:grayscale-0"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center">
-                    <span className="font-heading text-5xl font-extrabold text-text">
-                      {displayName}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </ScrollReveal>
-          </ParallaxLayer>
+          <div className="lg:col-span-6 lg:-mt-24">
+            <LanyardProfileCard
+              name={displayName}
+              headline={profile?.headline}
+              photoUrl={profile?.photoUrl}
+              accentColor={settings.accent_color}
+              defaultColor={settings.lanyard_color}
+            />
+          </div>
         </div>
       </section>
 

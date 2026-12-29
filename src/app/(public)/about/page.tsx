@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react';
+import { LanyardProfileCard } from '@/components/public/lanyard-profile-card';
 import { PageHero } from '@/components/public/page-hero';
 import { T } from '@/components/shared/language-provider';
 import { ScrollReveal } from '@/components/shared/parallax';
 import { buttonClasses } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PillCta } from '@/components/ui/pill-cta';
-import { getProfile, getSocialLinks } from '@/lib/api';
+import { getProfile, getSettings, getSocialLinks } from '@/lib/api';
 import { isValidHttpUrl } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -17,7 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [profile, socialLinks] = await Promise.all([getProfile(), getSocialLinks()]);
+  const [profile, socialLinks, settings] = await Promise.all([
+    getProfile(),
+    getSocialLinks(),
+    getSettings(),
+  ]);
 
   return (
     <div>
@@ -39,21 +43,15 @@ export default async function AboutPage() {
       <div className="container py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
-            <div className="group relative aspect-square w-full bg-transparent">
-              {isValidHttpUrl(profile?.photoUrl) ? (
-                <Image
-                  src={profile!.photoUrl!}
-                  alt={profile?.name || 'Foto profil'}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 350px"
-                  className="object-contain object-center grayscale transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.01] group-hover:grayscale-0"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center font-heading text-5xl font-extrabold text-text">
-                  {(profile?.name || 'NA').slice(0, 2).toUpperCase()}
-                </div>
-              )}
+            <div className="-mt-16 md:-mt-20">
+              <LanyardProfileCard
+                name={profile?.name || 'Moh Nurul Lanjib'}
+                headline={profile?.headline}
+                photoUrl={profile?.photoUrl}
+                accentColor={settings.accent_color}
+                defaultColor={settings.lanyard_color}
+                compact
+              />
             </div>
 
             <Card className="rounded-[24px] p-5">

@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { adminGet, adminPut, adminUpload, AdminApiError } from '@/lib/admin-api';
+import { getLanyardPresets, isValidHexColor, isValidLanyardColor } from '@/lib/lanyard-theme';
 import { isValidHttpUrl } from '@/lib/utils';
 import type { SiteSettings } from '@/types/api';
 
@@ -33,6 +34,7 @@ export default function AdminSettingsPage() {
   const [seoTitle, setSeoTitle] = React.useState('');
   const [seoDescription, setSeoDescription] = React.useState('');
   const [accentColor, setAccentColor] = React.useState('#FF4D00');
+  const [lanyardColor, setLanyardColor] = React.useState('obsidian');
   const [defaultTheme, setDefaultTheme] = React.useState<'light' | 'dark' | 'system'>('system');
   const [privacyPolicy, setPrivacyPolicy] = React.useState('');
   const [faviconUrl, setFaviconUrl] = React.useState<string | null>(null);
@@ -45,6 +47,9 @@ export default function AdminSettingsPage() {
         setSeoTitle(data.seo_title ?? '');
         setSeoDescription(data.seo_description ?? '');
         setAccentColor(data.accent_color ?? '#FF4D00');
+        setLanyardColor(
+          isValidLanyardColor(data.lanyard_color) ? data.lanyard_color : 'obsidian',
+        );
         if (
           data.default_theme === 'light' ||
           data.default_theme === 'dark' ||
@@ -68,6 +73,7 @@ export default function AdminSettingsPage() {
         ...(seoTitle.trim() ? { seo_title: seoTitle.trim() } : {}),
         ...(seoDescription.trim() ? { seo_description: seoDescription.trim() } : {}),
         accent_color: accentColor,
+        lanyard_color: lanyardColor,
         default_theme: defaultTheme,
         privacy_policy_content: privacyPolicy,
       });
@@ -208,6 +214,66 @@ export default function AdminSettingsPage() {
                   <option value="dark">Dark</option>
                 </select>
               </div>
+            </div>
+
+            <div>
+              <p className="mb-2 text-sm font-medium text-text">
+                Warna Kartu Profil (Lanyard)
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {getLanyardPresets(accentColor).map((preset) => {
+                  const active = lanyardColor === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => setLanyardColor(preset.id)}
+                      title={preset.label}
+                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-bg px-3 py-2 text-xs font-medium text-text"
+                    >
+                      <span
+                        className="flex h-5 w-5 items-center justify-center rounded-full border border-black/10"
+                        style={{ backgroundColor: preset.swatch }}
+                      >
+                        {active ? (
+                          <Check className="h-3 w-3 text-white mix-blend-difference" />
+                        ) : null}
+                      </span>
+                      <span>{preset.label}</span>
+                    </button>
+                  );
+                })}
+
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-bg px-3 py-2 text-xs font-medium text-text">
+                  <span
+                    className="relative flex h-5 w-5 items-center justify-center overflow-hidden rounded-full border border-black/10"
+                    style={
+                      isValidHexColor(lanyardColor)
+                        ? { backgroundColor: lanyardColor }
+                        : {
+                            background:
+                              'conic-gradient(#ff4d00, #f59e0b, #10b981, #0ea5e9, #6366f1, #ec4899, #ff4d00)',
+                          }
+                    }
+                  >
+                    <input
+                      type="color"
+                      value={isValidHexColor(lanyardColor) ? lanyardColor : '#1C524B'}
+                      onChange={(e) => setLanyardColor(e.target.value.toUpperCase())}
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    />
+                  </span>
+                  <span>
+                    {isValidHexColor(lanyardColor)
+                      ? `Kustom (${lanyardColor})`
+                      : 'Warna Kustom'}
+                  </span>
+                </label>
+              </div>
+              <p className="mt-1.5 text-xs text-muted">
+                Warna default kartu ID gantung di halaman beranda dan /about. Pengunjung tetap
+                dapat menggantinya secara langsung lewat pemilih warna di bawah kartu.
+              </p>
             </div>
 
             <div>

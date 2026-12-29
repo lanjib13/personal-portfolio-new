@@ -133,6 +133,7 @@ export interface SiteSettings {
   seo_title?: string;
   seo_description?: string;
   accent_color?: string;
+  lanyard_color?: string;
   default_theme?: 'light' | 'dark' | 'system';
   privacy_policy_content?: string;
   [key: string]: string | undefined;
