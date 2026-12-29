@@ -160,20 +160,13 @@ export default async function HomePage() {
       >
         <div className="container relative z-10">
           <ScrollReveal>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Keahlian" en="Skills" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Kemampuan & Teknologi" speed={42} />
-                </h2>
-              </div>
-              <PillCta
-                href="/skills"
-                label={<T id="Lihat semua keahlian" en="View all skills" />}
-                variant="view"
-              />
+            <div className="mb-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                <T id="Keahlian" en="Skills" />
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
+                <TypingText text="Kemampuan & Teknologi" speed={42} />
+              </h2>
             </div>
           </ScrollReveal>
 

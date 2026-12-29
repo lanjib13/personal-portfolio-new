@@ -70,11 +70,6 @@ export function Footer({ brandName, headline, socialLinks }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/skills" className="text-white/75 transition-colors hover:text-accent">
-                  <T id="Keahlian" en="Skills" />
-                </Link>
-              </li>
-              <li>
                 <Link href="/projects" className="text-white/75 transition-colors hover:text-accent">
                   <T id="Proyek" en="Projects" />
                 </Link>

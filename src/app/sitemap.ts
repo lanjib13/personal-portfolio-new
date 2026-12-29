@@ -4,7 +4,6 @@ import { getProjects } from '@/lib/api';
 const STATIC_ROUTES = [
   '',
   '/about',
-  '/skills',
   '/projects',
   '/experience',
   '/education',

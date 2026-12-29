@@ -12,7 +12,6 @@ const NAV_ITEMS = [
   { href: '/', labelId: 'Beranda', labelEn: 'Home' },
   { href: '/about', labelId: 'Tentang', labelEn: 'About' },
   { href: '/projects', labelId: 'Proyek', labelEn: 'Projects' },
-  { href: '/skills', labelId: 'Keahlian', labelEn: 'Skills' },
   { href: '/experience', labelId: 'Pengalaman', labelEn: 'Experience' },
   { href: '/achievements', labelId: 'Prestasi', labelEn: 'Achievements' },
   { href: '/gallery', labelId: 'Galeri', labelEn: 'Gallery' },
