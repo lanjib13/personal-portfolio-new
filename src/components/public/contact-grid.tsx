@@ -36,7 +36,7 @@ export function ContactGrid({ profile, socialLinks }: ContactGridProps) {
               {profile?.email ? (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="group flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6]/60 px-4 py-3.5 transition-colors hover:border-accent dark:bg-bg/70"
+                  className="group flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6] px-4 py-3.5 transition-colors hover:border-accent dark:bg-[#0B0B0D]"
                 >
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-[#FAF9F6] text-accent dark:bg-bg">
                     <Mail className="h-4 w-4" aria-hidden="true" />
@@ -53,7 +53,7 @@ export function ContactGrid({ profile, socialLinks }: ContactGridProps) {
               ) : null}
 
               {profile?.phone ? (
-                <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6]/60 px-4 py-3.5 dark:bg-bg/70">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6] px-4 py-3.5 dark:bg-[#0B0B0D]">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-[#FAF9F6] text-accent dark:bg-bg">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -67,7 +67,7 @@ export function ContactGrid({ profile, socialLinks }: ContactGridProps) {
               ) : null}
 
               {profile?.location ? (
-                <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6]/60 px-4 py-3.5 dark:bg-bg/70">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-[#FAF9F6] px-4 py-3.5 dark:bg-[#0B0B0D]">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-[#FAF9F6] text-accent dark:bg-bg">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -81,7 +81,7 @@ export function ContactGrid({ profile, socialLinks }: ContactGridProps) {
               ) : null}
 
               {!hasDirectContact ? (
-                <div className="rounded-2xl border border-border bg-[#FAF9F6]/60 px-4 py-5 text-sm text-muted dark:bg-bg/70">
+                <div className="rounded-2xl border border-border bg-[#FAF9F6] px-4 py-5 text-sm text-muted dark:bg-[#0B0B0D]">
                   <T
                     id="Informasi kontak langsung belum ditambahkan."
                     en="Direct contact information has not been added yet."
@@ -103,7 +103,7 @@ export function ContactGrid({ profile, socialLinks }: ContactGridProps) {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-2xl border border-border bg-[#FAF9F6]/60 px-4 py-3 text-sm font-medium text-text transition-colors hover:border-accent dark:bg-bg/70"
+                      className="group flex items-center justify-between rounded-2xl border border-border bg-[#FAF9F6] px-4 py-3 text-sm font-medium text-text transition-colors hover:border-accent dark:bg-[#0B0B0D]"
                     >
                       <span className="truncate">{social.platform}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />

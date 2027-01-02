@@ -41,23 +41,69 @@ function subscribeScroll(listener: Listener): () => void {
 }
 
 /**
- * Progress bar tipis di bagian atas viewport yang bergerak mulus mengikuti scroll.
+ * Exponential damping independen frame-rate (60Hz / 120Hz / 144Hz).
+ */
+function dampFactor(lambda: number, dt: number): number {
+  return 1 - Math.exp(-lambda * dt);
+}
+
+/**
+ * Progress bar tipis di bagian atas viewport dengan exponential damping halus.
  */
 export function ScrollProgressBar() {
   const barRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    const update = () => {
-      const el = barRef.current;
-      if (!el) return;
+    const bar = barRef.current;
+    if (!bar) return;
+
+    const computeTarget = () => {
       const doc = document.documentElement;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      el.style.transform = `scaleX(${progress})`;
+      return Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
 
-    update();
-    return subscribeScroll(update);
+    let current = computeTarget();
+    let target = current;
+    let animId = 0;
+    let lastTime = 0;
+
+    const applyTransform = (val: number) => {
+      bar.style.transform = `scaleX(${val.toFixed(5)})`;
+    };
+
+    const animate = (now: number) => {
+      animId = 0;
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const diff = target - current;
+      if (Math.abs(diff) < 0.0005) {
+        current = target;
+        applyTransform(current);
+        lastTime = 0;
+        return;
+      }
+      current += diff * dampFactor(12, dt);
+      applyTransform(current);
+      animId = window.requestAnimationFrame(animate);
+    };
+
+    const handleScroll = () => {
+      target = computeTarget();
+      if (animId === 0) {
+        lastTime = 0;
+        animId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    applyTransform(current);
+    const unsub = subscribeScroll(handleScroll);
+
+    return () => {
+      unsub();
+      if (animId !== 0) window.cancelAnimationFrame(animId);
+    };
   }, []);
 
   return (
@@ -85,7 +131,7 @@ interface ParallaxLayerProps {
 
 /**
  * Lapisan parallax berbasis GPU (translate3d) dengan anchor statis agar tidak
- * mengalami self-feedback damping serta lerp damping halus 60fps.
+ * mengalami self-feedback damping serta exponential damping independen frame-rate.
  */
 export function ParallaxLayer({
   children,
@@ -115,6 +161,7 @@ export function ParallaxLayer({
     let current = computeTarget();
     let target = current;
     let animId = 0;
+    let lastTime = 0;
 
     const applyTransform = (val: number) => {
       if (axis === 'x') {
@@ -124,15 +171,19 @@ export function ParallaxLayer({
       }
     };
 
-    const animate = () => {
+    const animate = (now: number) => {
       animId = 0;
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
       const diff = target - current;
-      if (Math.abs(diff) < 0.08) {
+      if (Math.abs(diff) < 0.05) {
         current = target;
         applyTransform(current);
+        lastTime = 0;
         return;
       }
-      current += diff * 0.16;
+      current += diff * dampFactor(10, dt);
       applyTransform(current);
       animId = window.requestAnimationFrame(animate);
     };
@@ -140,6 +191,7 @@ export function ParallaxLayer({
     const handleScroll = () => {
       target = computeTarget();
       if (animId === 0) {
+        lastTime = 0;
         animId = window.requestAnimationFrame(animate);
       }
     };
@@ -200,20 +252,25 @@ export function ParallaxTextBand({
     let current = computeTarget();
     let target = current;
     let animId = 0;
+    let lastTime = 0;
 
     const applyTransform = (val: number) => {
       track.style.transform = `translate3d(${val.toFixed(2)}px, 0, 0)`;
     };
 
-    const animate = () => {
+    const animate = (now: number) => {
       animId = 0;
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
       const diff = target - current;
-      if (Math.abs(diff) < 0.08) {
+      if (Math.abs(diff) < 0.05) {
         current = target;
         applyTransform(current);
+        lastTime = 0;
         return;
       }
-      current += diff * 0.16;
+      current += diff * dampFactor(9, dt);
       applyTransform(current);
       animId = window.requestAnimationFrame(animate);
     };
@@ -221,6 +278,7 @@ export function ParallaxTextBand({
     const handleScroll = () => {
       target = computeTarget();
       if (animId === 0) {
+        lastTime = 0;
         animId = window.requestAnimationFrame(animate);
       }
     };
@@ -301,23 +359,29 @@ export function ParallaxSectionWatermark({
     let current = computeTarget();
     let target = current;
     let animId = 0;
+    let lastTime = 0;
 
     const applyTransform = (pos: { x: number; y: number }) => {
       node.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0)`;
     };
 
-    const animate = () => {
+    const animate = (now: number) => {
       animId = 0;
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
       const dx = target.x - current.x;
       const dy = target.y - current.y;
-      if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) {
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
         current = target;
         applyTransform(current);
+        lastTime = 0;
         return;
       }
+      const k = dampFactor(8.5, dt);
       current = {
-        x: current.x + dx * 0.14,
-        y: current.y + dy * 0.14,
+        x: current.x + dx * k,
+        y: current.y + dy * k,
       };
       applyTransform(current);
       animId = window.requestAnimationFrame(animate);
@@ -326,6 +390,7 @@ export function ParallaxSectionWatermark({
     const handleScroll = () => {
       target = computeTarget();
       if (animId === 0) {
+        lastTime = 0;
         animId = window.requestAnimationFrame(animate);
       }
     };
@@ -385,7 +450,7 @@ export function ScrollReveal({ children, delay = 0, className }: ScrollRevealPro
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     observer.observe(node);
@@ -397,8 +462,8 @@ export function ScrollReveal({ children, delay = 0, className }: ScrollRevealPro
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
-        'transition-all duration-700 ease-out will-change-transform',
-        visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-9 scale-[0.985] opacity-0',
+        'transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform',
+        visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-7 scale-[0.985] opacity-0',
         className
       )}
     >

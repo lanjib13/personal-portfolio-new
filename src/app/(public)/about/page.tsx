@@ -12,7 +12,7 @@ import { getProfile, getSettings, getSocialLinks } from '@/lib/api';
 import { isValidHttpUrl } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Tentang',
+  title: 'About',
   description: 'Biodata, latar belakang profesional, dan informasi kontak.',
 };
 
@@ -27,7 +27,7 @@ export default async function AboutPage() {
     <div>
       <PageHero
         eyebrow={<T id="Profil" en="Profile" />}
-        title="Tentang"
+        title="About"
         subtitle={<T id="Sosok di Balik Karya" en="The Person Behind the Work" />}
         description={
           profile?.headline || (
@@ -42,7 +42,7 @@ export default async function AboutPage() {
 
       <div className="container py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-4">
+          <div className="relative z-20 space-y-5 lg:col-span-4">
             <div className="-mt-16 md:-mt-20">
               <LanyardProfileCard
                 name={profile?.name || 'Moh Nurul Lanjib'}

@@ -24,7 +24,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <article className="group flex h-full flex-col overflow-hidden rounded-none border border-border bg-[#FAF9F6] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-md dark:bg-surface">
       <Link
         href={`/projects/${project.slug}`}
-        className="relative block aspect-[16/8.5] w-full overflow-hidden border-b border-border/70 bg-[#0B0B0D]"
+        className="relative block aspect-[16/9] w-full overflow-hidden border-b border-border/70 bg-[#0B0B0D]"
       >
         {hasThumbnail ? (
           <Image
@@ -33,7 +33,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             fill
             unoptimized
             sizes="(max-width: 768px) 100vw, 560px"
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
           />
         ) : (
           <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0B0B0D] via-[#17171d] to-accent/30 p-7 text-white">

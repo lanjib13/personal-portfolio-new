@@ -488,8 +488,8 @@ export function LanyardProfileCard({
       const rawX = state.dragStartX + dxTotal;
       const rawY = state.dragStartY + dyTotal;
 
-      state.x = rubberBand(rawX, 165);
-      state.y = rawY >= 0 ? rubberBand(rawY, 115) : rubberBand(rawY, 95);
+      state.x = rubberBand(rawX, 520);
+      state.y = rawY >= 0 ? rubberBand(rawY, 260) : rubberBand(rawY, 130);
 
       const instVx = (e.clientX - state.lastClientX) / dtDrag;
       const instVy = (e.clientY - state.lastClientY) / dtDrag;
@@ -574,9 +574,12 @@ export function LanyardProfileCard({
   return (
     <div
       ref={stageRef}
-      style={{ touchAction: 'pan-y' }}
+      style={{
+        touchAction: 'pan-y',
+        clipPath: 'inset(0px -120vw -120vh -120vw)',
+      }}
       className={cn(
-        'relative flex w-full select-none flex-col items-center overflow-hidden',
+        'relative flex w-full select-none flex-col items-center',
         stageHeightClass,
         className,
       )}
@@ -597,10 +600,10 @@ export function LanyardProfileCard({
             ref={slideGroupRef}
             className="relative flex flex-col items-center will-change-transform"
           >
-            {/* Upper woven strap segment extending high above the stage clip */}
+            {/* Upper woven strap segment extending high above the top edge (never breaks) */}
             <div
               className={cn(
-                'relative flex flex-col items-center justify-end overflow-hidden pb-2.5',
+                'relative flex flex-col items-center justify-end overflow-visible pb-2.5',
                 strapWidthClass,
                 compact ? 'h-[48px]' : 'h-[64px]',
               )}
@@ -608,11 +611,11 @@ export function LanyardProfileCard({
               <div
                 style={{ ...STRAP_TEXTURE, backgroundColor: palette.strap }}
                 className={cn(
-                  'absolute -top-[700px] bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center justify-end gap-12 pb-3 transition-[background-color] duration-300',
+                  'absolute -top-[1200px] bottom-0 left-1/2 flex -translate-x-1/2 flex-col items-center justify-end gap-12 pb-3 transition-[background-color] duration-300',
                   strapWidthClass,
                 )}
               >
-                {Array.from({ length: 6 }).map((_, idx) => (
+                {Array.from({ length: 14 }).map((_, idx) => (
                   <div
                     key={idx}
                     style={{ color: palette.strapText }}

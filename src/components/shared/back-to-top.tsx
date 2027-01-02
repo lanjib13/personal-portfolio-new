@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { smoothScrollTo } from '@/components/shared/smooth-scroll';
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -20,7 +21,7 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => smoothScrollTo(0)}
       aria-label="Kembali ke atas"
       className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-surface text-text shadow-lg transition-transform hover:-translate-y-0.5 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >

@@ -66,7 +66,7 @@ export function Footer({ brandName, headline, socialLinks }: FooterProps) {
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
               <li>
                 <Link href="/about" className="text-white/75 transition-colors hover:text-accent">
-                  <T id="Tentang" en="About" />
+                  <T id="About" en="About" />
                 </Link>
               </li>
               <li>

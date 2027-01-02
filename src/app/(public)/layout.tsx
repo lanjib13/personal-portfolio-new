@@ -2,6 +2,7 @@ import { Footer } from '@/components/public/footer';
 import { Navbar } from '@/components/public/navbar';
 import { BackToTop } from '@/components/shared/back-to-top';
 import { ScrollProgressBar } from '@/components/shared/parallax';
+import { SmoothScroll } from '@/components/shared/smooth-scroll';
 import { getProfile, getSettings, getSocialLinks } from '@/lib/api';
 
 export default async function PublicLayout({
@@ -19,6 +20,7 @@ export default async function PublicLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SmoothScroll />
       <ScrollProgressBar />
       <Navbar brandName={brandName} />
       <main className="flex-1">{children}</main>

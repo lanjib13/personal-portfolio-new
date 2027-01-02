@@ -24,41 +24,59 @@ export function CinematicHeroSlider({ profile }: CinematicHeroSliderProps) {
 
   const heroTextRef = React.useRef<HTMLDivElement | null>(null);
   const heroPhotoRef = React.useRef<HTMLDivElement | null>(null);
+  const heroBottomRef = React.useRef<HTMLDivElement | null>(null);
 
-  // 2-Layer Depth Parallax halus: teks raksasa di belakang bergerak lebih pelan/turun,
-  // foto full-body di depan bergerak berlawanan agar efek 3D terasa jelas saat scroll.
+  // 3-Layer Depth Parallax independen frame-rate:
+  // teks raksasa turun pelan + sedikit mengecil, foto bergerak naik berlawanan,
+  // dan info/CTA bawah bergerak lebih cepat sambil memudar halus.
   React.useEffect(() => {
     let currentY = 0;
     let animId = 0;
+    let lastTime = 0;
 
-    const getTarget = () => Math.min(window.scrollY, window.innerHeight * 1.1);
+    const getTarget = () => Math.min(window.scrollY, window.innerHeight * 1.15);
 
     const apply = (sy: number) => {
+      const vh = window.innerHeight || 800;
       if (heroTextRef.current) {
-        heroTextRef.current.style.transform = `translate3d(0, ${(sy * 0.24).toFixed(2)}px, 0)`;
+        const textScale = Math.max(0.9, 1 - sy * 0.0001);
+        heroTextRef.current.style.transform = `translate3d(0, ${(sy * 0.28).toFixed(2)}px, 0) scale(${textScale.toFixed(4)})`;
       }
       if (heroPhotoRef.current) {
-        const scale = 1 + sy * 0.00012;
-        heroPhotoRef.current.style.transform = `translate3d(0, ${(-sy * 0.1).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        const photoScale = 1 + sy * 0.00011;
+        heroPhotoRef.current.style.transform = `translate3d(0, ${(-sy * 0.09).toFixed(2)}px, 0) scale(${photoScale.toFixed(4)})`;
+      }
+      if (heroBottomRef.current) {
+        const bottomOpacity = Math.max(0.15, Math.min(1, 1 - sy / (vh * 0.85)));
+        heroBottomRef.current.style.transform = `translate3d(0, ${(-sy * 0.14).toFixed(2)}px, 0)`;
+        heroBottomRef.current.style.opacity = bottomOpacity.toFixed(3);
       }
     };
 
-    const animate = () => {
+    const animate = (now: number) => {
       animId = 0;
+      const dt = lastTime === 0 ? 0.016 : Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
       const targetY = getTarget();
       const diff = targetY - currentY;
-      if (Math.abs(diff) < 0.1) {
+      if (Math.abs(diff) < 0.05) {
         currentY = targetY;
         apply(currentY);
+        lastTime = 0;
         return;
       }
-      currentY += diff * 0.16;
+      const factor = 1 - Math.exp(-10 * dt);
+      currentY += diff * factor;
       apply(currentY);
       animId = requestAnimationFrame(animate);
     };
 
     const onScroll = () => {
-      if (animId === 0) animId = requestAnimationFrame(animate);
+      if (animId === 0) {
+        lastTime = 0;
+        animId = requestAnimationFrame(animate);
+      }
     };
 
     currentY = getTarget();
@@ -125,7 +143,10 @@ export function CinematicHeroSlider({ profile }: CinematicHeroSliderProps) {
       />
 
       {/* Layer 3: Info Singkat (Kiri Bawah) & Tombol Aksi Utama (Kanan Bawah) */}
-      <div className="relative z-30 mt-auto w-full px-6 pb-8 pt-6 sm:px-10 sm:pb-10 lg:px-14 lg:pb-12 xl:px-16">
+      <div
+        ref={heroBottomRef}
+        className="relative z-30 mt-auto w-full px-6 pb-8 pt-6 will-change-[transform,opacity] sm:px-10 sm:pb-10 lg:px-14 lg:pb-12 xl:px-16"
+      >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xs">
             <div className="h-[3px] w-7 rounded-full bg-accent" />
@@ -150,8 +171,8 @@ export function CinematicHeroSlider({ profile }: CinematicHeroSliderProps) {
             ) : (
               <Link
                 href="/about"
-                aria-label="Tentang Saya"
-                title="Tentang Saya"
+                aria-label="About"
+                title="About"
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-md transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

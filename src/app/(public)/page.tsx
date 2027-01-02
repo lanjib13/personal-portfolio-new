@@ -3,7 +3,7 @@ import { CertificateGrid } from '@/components/public/certificate-grid';
 import { CinematicHeroSlider } from '@/components/public/cinematic-hero-slider';
 import { ContactGrid } from '@/components/public/contact-grid';
 import { GalleryGrid } from '@/components/public/gallery-grid';
-import { HorizontalProjects } from '@/components/public/horizontal-projects';
+import { ScrollProjects } from '@/components/public/scroll-projects';
 import { LanyardProfileCard } from '@/components/public/lanyard-profile-card';
 import { SkillsMarquee } from '@/components/public/skills-marquee';
 import { T } from '@/components/shared/language-provider';
@@ -81,16 +81,16 @@ export default async function HomePage() {
       {/* 2. TENTANG — Profil & Potret */}
       <section
         id="tentang"
-        className="relative overflow-hidden border-t border-border bg-[#FAF9F6] py-16 dark:bg-bg md:py-24"
+        className="relative z-20 overflow-x-clip border-t border-border bg-[#FAF9F6] py-16 dark:bg-bg md:py-24"
       >
         <div className="container relative z-10 grid items-center gap-12 lg:grid-cols-12">
-          <ParallaxLayer speed={0.07} maxOffset={36} className="lg:col-span-6">
+          <ParallaxLayer speed={0.07} maxOffset={36} className="relative z-10 lg:col-span-6">
             <ScrollReveal>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                <T id="Tentang" en="About" />
+                <T id="About" en="About" />
               </p>
               <h2 className="mt-2 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-text sm:text-5xl">
-                <TypingText text="Engineer, Arsitek Web, & Partner Kreatif." speed={42} />
+                <TypingText text="Full-Stack Developer" speed={42} />
               </h2>
               <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-muted sm:text-base">
                 {displayBio}
@@ -111,7 +111,7 @@ export default async function HomePage() {
             </ScrollReveal>
           </ParallaxLayer>
 
-          <div className="lg:col-span-6 lg:-mt-24">
+          <div className="relative z-20 lg:col-span-6 lg:-mt-24">
             <LanyardProfileCard
               name={displayName}
               headline={profile?.headline}
@@ -126,30 +126,29 @@ export default async function HomePage() {
       {/* 3. PROYEK — Proyek Unggulan */}
       <section
         id="proyek"
-        className="relative overflow-hidden border-t border-border bg-white py-16 dark:bg-[#101014] md:py-24"
+        className="relative overflow-x-clip border-t border-border bg-white py-0 dark:bg-[#101014]"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Proyek" en="Projects" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Karya Pilihan" speed={42} />
-                </h2>
+          <ScrollProjects
+            projects={horizontalProjects}
+            header={
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <T id="Proyek" en="Projects" />
+                  </p>
+                  <h2 className="mt-1.5 font-heading text-2xl font-extrabold tracking-tight text-text sm:text-4xl lg:text-[42px]">
+                    <TypingText text="Karya Pilihan" speed={42} />
+                  </h2>
+                </div>
+                <PillCta
+                  href="/projects"
+                  label={<T id="Lihat semua proyek" en="View all projects" />}
+                  variant="view"
+                />
               </div>
-              <PillCta
-                href="/projects"
-                label={<T id="Lihat semua proyek" en="View all projects" />}
-                variant="view"
-              />
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <HorizontalProjects projects={horizontalProjects} />
-          </ScrollReveal>
+            }
+          />
         </div>
       </section>
 
@@ -159,16 +158,18 @@ export default async function HomePage() {
         className="relative overflow-hidden border-t border-border bg-[#FAF9F6] py-16 dark:bg-bg md:py-24"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-12">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                <T id="Keahlian" en="Skills" />
-              </p>
-              <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                <TypingText text="Kemampuan & Teknologi" speed={42} />
-              </h2>
-            </div>
-          </ScrollReveal>
+          <ParallaxLayer speed={0.045} maxOffset={22}>
+            <ScrollReveal>
+              <div className="mb-12">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                  <T id="Keahlian" en="Skills" />
+                </p>
+                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
+                  <TypingText text="Kemampuan & Teknologi" speed={42} />
+                </h2>
+              </div>
+            </ScrollReveal>
+          </ParallaxLayer>
 
           <SkillsMarquee skills={skills} />
         </div>
@@ -182,31 +183,33 @@ export default async function HomePage() {
         className="relative overflow-hidden border-t border-border bg-white py-16 dark:bg-[#101014] md:py-24"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Pengalaman" en="Experience" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold leading-tight tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Karier & Kolaborasi" speed={42} />
-                </h2>
-              </div>
-              <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6 lg:flex-row lg:items-end">
-                <p className="max-w-sm text-xs leading-relaxed text-muted sm:text-sm">
-                  <T
-                    id="Rekam jejak peran engineering, pengembangan produk, dan kontribusi di komunitas teknologi."
-                    en="Track record of engineering roles, product development, and tech community contributions."
+          <ParallaxLayer speed={0.045} maxOffset={22}>
+            <ScrollReveal>
+              <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <T id="Pengalaman" en="Experience" />
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl font-extrabold leading-tight tracking-tight text-text sm:text-5xl">
+                    <TypingText text="Karier & Kolaborasi" speed={42} />
+                  </h2>
+                </div>
+                <div className="flex flex-col items-start justify-between gap-4 lg:col-span-6 lg:flex-row lg:items-end">
+                  <p className="max-w-sm text-xs leading-relaxed text-muted sm:text-sm">
+                    <T
+                      id="Rekam jejak peran engineering, pengembangan produk, dan kontribusi di komunitas teknologi."
+                      en="Track record of engineering roles, product development, and tech community contributions."
+                    />
+                  </p>
+                  <PillCta
+                    href="/experience"
+                    label={<T id="Linimasa" en="Timeline" />}
+                    variant="view"
                   />
-                </p>
-                <PillCta
-                  href="/experience"
-                  label={<T id="Linimasa" en="Timeline" />}
-                  variant="view"
-                />
+                </div>
               </div>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </ParallaxLayer>
 
           {experiences.length > 0 ? (
             <div className="divide-y divide-border border-y border-border">
@@ -249,23 +252,25 @@ export default async function HomePage() {
         className="relative overflow-hidden border-t border-border bg-[#FAF9F6] py-16 dark:bg-bg md:py-24"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Prestasi" en="Achievements" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Penghargaan & Sertifikasi" speed={42} />
-                </h2>
+          <ParallaxLayer speed={0.045} maxOffset={22}>
+            <ScrollReveal>
+              <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <T id="Prestasi" en="Achievements" />
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
+                    <TypingText text="Penghargaan & Sertifikasi" speed={42} />
+                  </h2>
+                </div>
+                <PillCta
+                  href="/achievements"
+                  label={<T id="Lihat semua" en="View all" />}
+                  variant="view"
+                />
               </div>
-              <PillCta
-                href="/achievements"
-                label={<T id="Lihat semua" en="View all" />}
-                variant="view"
-              />
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </ParallaxLayer>
 
           {achievements.length > 0 ? (
             <CertificateGrid items={achievements.slice(0, 3)} cardBg="white" />
@@ -286,23 +291,25 @@ export default async function HomePage() {
         className="relative overflow-hidden border-t border-border bg-white py-16 dark:bg-[#101014] md:py-24"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Galeri" en="Gallery" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Dokumentasi & Visual" speed={42} />
-                </h2>
+          <ParallaxLayer speed={0.045} maxOffset={22}>
+            <ScrollReveal>
+              <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <T id="Galeri" en="Gallery" />
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
+                    <TypingText text="Dokumentasi & Visual" speed={42} />
+                  </h2>
+                </div>
+                <PillCta
+                  href="/gallery"
+                  label={<T id="Lihat semua galeri" en="View full gallery" />}
+                  variant="view"
+                />
               </div>
-              <PillCta
-                href="/gallery"
-                label={<T id="Lihat semua galeri" en="View full gallery" />}
-                variant="view"
-              />
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </ParallaxLayer>
 
           <GalleryGrid items={galleryItems} />
         </div>
@@ -314,29 +321,31 @@ export default async function HomePage() {
         className="relative scroll-mt-20 overflow-hidden border-t border-border bg-[#FAF9F6] py-16 dark:bg-bg md:py-24"
       >
         <div className="container relative z-10">
-          <ScrollReveal>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                  <T id="Kontak" en="Contact" />
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
-                  <TypingText text="Hubungi Saya" speed={42} />
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-                  <T
-                    id="Isi formulir di bawah ini untuk mendiskusikan proyek, tawaran kerja, atau kolaborasi."
-                    en="Fill out the form below to discuss projects, job opportunities, or collaborations."
-                  />
-                </p>
+          <ParallaxLayer speed={0.045} maxOffset={22}>
+            <ScrollReveal>
+              <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <T id="Kontak" en="Contact" />
+                  </p>
+                  <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-text sm:text-5xl">
+                    <TypingText text="Hubungi Saya" speed={42} />
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                    <T
+                      id="Isi formulir di bawah ini untuk mendiskusikan proyek, tawaran kerja, atau kolaborasi."
+                      en="Fill out the form below to discuss projects, job opportunities, or collaborations."
+                    />
+                  </p>
+                </div>
+                <PillCta
+                  href="/contact"
+                  label={<T id="Halaman kontak" en="Contact page" />}
+                  variant="view"
+                />
               </div>
-              <PillCta
-                href="/contact"
-                label={<T id="Halaman kontak" en="Contact page" />}
-                variant="view"
-              />
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </ParallaxLayer>
 
           <ContactGrid profile={profile} socialLinks={socialLinks} />
         </div>

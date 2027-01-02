@@ -4,25 +4,34 @@
 
 :root {
   --bg: #faf9f6;
+  --bg-rgb: 250 249 246;
   --surface: #f2f1ed;
+  --surface-rgb: 242 241 237;
   --text: #111111;
+  --text-rgb: 17 17 17;
   --muted: #6b6b73;
+  --muted-rgb: 107 107 115;
   --border: #e6e5df;
+  --border-rgb: 230 229 223;
   --accent: #ff4d00;
   --accent-foreground: #ffffff;
 }
 
 .dark {
   --bg: #0b0b0d;
+  --bg-rgb: 11 11 13;
   --surface: #141418;
+  --surface-rgb: 20 20 24;
   --text: #f5f5f7;
+  --text-rgb: 245 245 247;
   --muted: #a1a1aa;
+  --muted-rgb: 161 161 170;
   --border: #26262e;
+  --border-rgb: 38 38 46;
 }
 
 html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -32,7 +41,7 @@ body {
   color: var(--text);
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -72,4 +81,18 @@ body::-webkit-scrollbar {
 
 .animate-typing-caret {
   animation: typingCaretBlink 0.9s step-end infinite;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
